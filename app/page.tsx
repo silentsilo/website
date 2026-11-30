@@ -76,7 +76,7 @@ const TRUST: { icon: React.ReactNode; title: string; text: string; href: string;
   {
     icon: <Fingerprint weight="duotone" />,
     title: "Unlocked by hardware",
-    text: "Windows Hello, Touch ID, Face ID, your phone or a security key opens the silo. The fallback is a recovery code on paper, so there is no password to guess.",
+    text: "Windows Hello, Touch ID, Face ID, your phone or a security key opens the silo, with a recovery code on paper as the fallback. A password is optional, and refused when it is easy to guess.",
     href: "/security/",
     more: "The threat model",
   },
@@ -124,7 +124,7 @@ const WAYS_IN: { icon: React.ReactNode; title: string; text: string }[] = [
   {
     icon: <Terminal weight="duotone" />,
     title: "Linux",
-    text: "A security key for now: Linux has no built-in equivalent of Windows Hello.",
+    text: "A security key or the unlock password: Linux has no built-in equivalent of Windows Hello.",
   },
 ];
 
@@ -154,8 +154,8 @@ export default function Home() {
               <span className="grad">encrypted on your own devices.</span>
             </h1>
             <p className="hero-lead">
-              Unlock with Windows Hello, Touch ID, Face ID, your phone or a
-              security key. Keep the encrypted copy in your OneDrive, Dropbox,
+              Unlock with Windows Hello, Touch ID, Face ID, your phone, a
+              security key or a password. Keep the encrypted copy in your OneDrive, Dropbox,
               Google Drive or storage you own. There is no SilentSilo server
               in between.
             </p>
@@ -186,11 +186,12 @@ export default function Home() {
       <section className="sec film" id="film">
         <div className="wrap">
           <div className="sec-head">
-            <p className="kicker">Two and a half minutes</p>
-            <h2>A silo on Windows, then on your phone</h2>
+            <p className="kicker">Four minutes</p>
+            <h2>What SilentSilo does, on every device</h2>
             <p>
-              How it works, a first silo on Windows, and an Android phone or
-              iPhone joining it. Recorded in the app, with test data.
+              How it works, the ways to unlock, a first silo on Windows, a
+              phone joining it, and the copies that keep it safe. Recorded in
+              the app, with test data.
             </p>
           </div>
           {/* Nothing loads until it is played, and it comes from this

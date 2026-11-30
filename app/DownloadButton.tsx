@@ -28,8 +28,8 @@ export function useVisitor(): Visitor {
 }
 
 /** The one button most visitors came for: Google Play on Android, the App
- *  Store on an iPhone, the dAppCDN page on Windows, the disk image on a Mac,
- *  the two Linux packages on Linux, and the download page anywhere else. */
+ *  Store on an iPhone, the dAppCDN page on Windows, macOS and Linux, which
+ *  offers each system its own files, and the download page anywhere else. */
 export function DownloadButton() {
   const visitor = useVisitor();
   const cls = "btn btn-primary";
@@ -49,23 +49,7 @@ export function DownloadButton() {
       </a>
     );
   }
-  if (visitor === "macos") {
-    return (
-      <a className={cls} href={MAC_DMG}>
-        <IconDownload size={16} />
-        Download for macOS
-      </a>
-    );
-  }
-  if (visitor === "linux") {
-    return (
-      <a className={cls} href="/download/#linux">
-        <IconDownload size={16} />
-        Download for Linux
-      </a>
-    );
-  }
-  if (visitor !== "windows") {
+  if (visitor === "elsewhere") {
     return (
       <a className={cls} href="/download/">
         <IconDownload size={16} />
@@ -81,14 +65,22 @@ export function DownloadButton() {
   );
 }
 
-/** Under the hero button on Windows: the same installer straight from the
- *  GitHub release. */
+/** Under the hero button on a computer: the same files straight from the
+ *  GitHub release, or the Linux packages on the download page. */
 export function DirectDownload() {
   const visitor = useVisitor();
-  if (visitor !== "windows") return null;
+  const direct =
+    visitor === "windows"
+      ? { href: LATEST_INSTALLER, text: "Direct download from GitHub" }
+      : visitor === "macos"
+        ? { href: MAC_DMG, text: "Direct download from GitHub" }
+        : visitor === "linux"
+          ? { href: "/download/#linux", text: "The .deb and AppImage" }
+          : null;
+  if (!direct) return null;
   return (
     <p className="hero-direct">
-      <a href={LATEST_INSTALLER}>Direct download from GitHub</a>
+      <a href={direct.href}>{direct.text}</a>
     </p>
   );
 }

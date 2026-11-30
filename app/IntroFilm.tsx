@@ -80,7 +80,7 @@ export function IntroFilm() {
             </svg>
           </span>
           Watch the film
-          <span className="film-play-time">2:38</span>
+          <span className="film-play-time">3:46</span>
         </button>
       )}
     </div>

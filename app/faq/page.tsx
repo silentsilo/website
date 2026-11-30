@@ -27,7 +27,8 @@ export default function Faq() {
 
       <h2>Do I need a security key?</h2>
       <p>
-        On Linux and Windows 10, yes. Elsewhere you can use what you have:
+        On Linux and Windows 10 it is the safe choice; the alternative there
+        is an unlock password. Elsewhere you can use what you have:
       </p>
       <ul>
         <li>
@@ -40,7 +41,23 @@ export default function Faq() {
       </ul>
       <p>
         A key is still worth having if the same silo lives on several
-        computers: one key opens it on all of them.
+        computers: one key opens it on all of them. Without any of these, a
+        silo can open with an unlock password (below).
+      </p>
+
+      <h2>Can I use a password?</h2>
+      <p>
+        Yes, from desktop 1.7 and the phone apps 1.5, on any device. We do not
+        recommend it. To open the silo on a new device, a copy of its key
+        locked with the password sits in your storage, and anyone who gets a
+        copy of that storage can try passwords offline, without limit and
+        without you knowing. SilentSilo refuses passwords that are easy to
+        guess, warns about middling ones, and asks for the recovery code to be
+        kept as well.{" "}
+        <Link href="/security/password/">
+          The unlock password, and why a key is safer
+        </Link>{" "}
+        has what a guess costs.
       </p>
 
       <h2>Which security keys work?</h2>
@@ -94,8 +111,9 @@ export default function Faq() {
       <p>
         Yes. Linux has a .deb and an AppImage on the{" "}
         <Link href="/download/#linux">download page</Link> and unlocks with a
-        security key. macOS 13 or later has one signed and notarised app for
-        Apple silicon and Intel, and unlocks with Touch ID or a security key.
+        security key or an unlock password. macOS 13 or later has one signed
+        and notarised app for Apple silicon and Intel, and unlocks with Touch
+        ID, a security key or an unlock password.
       </p>
 
       <h2>Does it work without sync?</h2>

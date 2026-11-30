@@ -1,145 +1,193 @@
 WEBVTT
 
 1
-00:00:01.200 --> 00:00:04.604
+00:00:01.200 --> 00:00:04.647
 Your files and passwords, encrypted on your own devices,
 
 2
-00:00:04.604 --> 00:00:07.643
-and kept in step through storage you already have.
+00:00:04.647 --> 00:00:07.664
+and kept in step through storage you already own.
 
 3
-00:00:08.093 --> 00:00:09.480
+00:00:08.114 --> 00:00:09.501
 This is SilentSilo.
 
 4
-00:00:11.080 --> 00:00:15.069
-A silo is an encrypted folder on your computer, with its own keys.
+00:00:11.101 --> 00:00:14.066
+A silo is an encrypted folder with its own keys.
 
 5
-00:00:15.519 --> 00:00:21.362
+00:00:14.516 --> 00:00:20.751
 Every change is encrypted on the device that made it, then written to storage you choose:
 
 6
-00:00:21.362 --> 00:00:25.695
-Google Drive, OneDrive or Dropbox, a NAS, or a server of your own.
+00:00:20.751 --> 00:00:27.337
+Google Drive, OneDrive, Dropbox or iCloud Drive, a NAS, an S3 bucket, or a server of your own.
 
 7
-00:00:26.145 --> 00:00:28.364
-Your other devices pick it up from there.
+00:00:27.787 --> 00:00:33.468
+The storage holds encrypted objects only. It sees their sizes and when they changed,
 
 8
-00:00:28.814 --> 00:00:34.537
-The storage only holds encrypted objects. It sees their sizes and when they changed,
-
-9
-00:00:34.537 --> 00:00:37.603
+00:00:33.468 --> 00:00:36.512
 never your file names, contents or passwords.
 
+9
+00:00:36.962 --> 00:00:41.037
+There is no SilentSilo server in between and no account to create.
+
 10
-00:00:38.053 --> 00:00:42.234
-There is no SilentSilo server in between, and no account to create.
+00:00:42.637 --> 00:00:49.080
+One silo opens on all your devices: Windows, macOS and Linux, Android and iPhone.
 
 11
-00:00:43.834 --> 00:00:47.119
-There is no password to remember, or for anyone to guess.
+00:00:49.530 --> 00:00:53.335
+Change something on one, and the others pick it up from your storage.
 
 12
-00:00:47.569 --> 00:00:51.131
-You open a silo with what your devices already have:
+00:00:53.335 --> 00:00:56.698
+Without a connection everything still works, and syncs later.
 
 13
-00:00:51.131 --> 00:00:55.377
-Windows Hello, your fingerprint or Face ID, or a security key.
+00:00:58.298 --> 00:01:02.964
+You open a silo with what your devices already have: Windows Hello,
 
 14
-00:00:55.827 --> 00:00:59.774
-A recovery code on paper is the way back if a device is lost.
+00:01:02.964 --> 00:01:07.770
+Touch ID, your fingerprint or Face ID, your phone, or a security key.
 
 15
-00:01:01.374 --> 00:01:05.513
-Let's set one up on Windows. Give the silo a name and pick a folder.
+00:01:08.220 --> 00:01:12.733
+If you prefer, add an unlock password that works on every device.
 
 16
-00:01:05.963 --> 00:01:08.715
-Choose how it unlocks. Here, Windows Hello.
+00:01:12.733 --> 00:01:15.857
+SilentSilo refuses one that is easy to guess.
 
 17
-00:01:09.165 --> 00:01:12.216
-Next comes the recovery code. It is shown once.
+00:01:16.307 --> 00:01:20.254
+A recovery code on paper is the way back if a device is lost.
 
 18
-00:01:12.666 --> 00:01:17.189
-Write it down, or print the emergency kit, and keep it away from the computer.
+00:01:21.854 --> 00:01:25.993
+Let's set one up on Windows. Give the silo a name and pick a folder.
 
 19
-00:01:17.639 --> 00:01:23.271
-Then the backup storage. We'll use Google Drive: sign in, and the encrypted copy goes there.
+00:01:26.443 --> 00:01:32.288
+Choose how it unlocks: a key, Windows Hello, your phone or a password. Here, Windows Hello.
 
 20
-00:01:23.721 --> 00:01:25.001
-The silo is ready.
+00:01:32.738 --> 00:01:35.545
+Next comes the recovery code. Write it down,
 
 21
-00:01:26.601 --> 00:01:30.292
-Drop in files and folders, and open them with a double-click.
+00:01:35.545 --> 00:01:39.565
+or print the emergency kit, and keep it away from the computer.
 
 22
-00:01:30.742 --> 00:01:35.030
-Logins, cards, notes and two-factor codes live under Passwords.
+00:01:40.015 --> 00:01:45.647
+Then the backup storage. We'll use Google Drive: sign in, and the encrypted copy goes there.
 
 23
-00:01:35.480 --> 00:01:39.768
-On disk, everything in the silo is encrypted, file names included.
+00:01:46.097 --> 00:01:47.377
+The silo is ready.
 
 24
-00:01:40.218 --> 00:01:44.335
-And it locks itself when you lock the computer, or after a while unused.
+00:01:48.977 --> 00:01:52.668
+Drop in files and folders, and open them with a double-click.
 
 25
-00:01:45.935 --> 00:01:50.383
-Now the phone. Install SilentSilo from Google Play or the App Store,
+00:01:53.118 --> 00:01:58.985
+Logins, cards, notes and two-factor codes live under Passwords, with earlier versions kept.
 
 26
-00:01:50.383 --> 00:01:52.868
-and choose Set up from backup storage.
+00:01:59.435 --> 00:02:04.363
+Health points out reused and weak passwords, and logins found in known breaches.
 
 27
-00:01:53.318 --> 00:01:56.219
-Connect the same Google Drive and pick your silo.
+00:02:04.813 --> 00:02:10.424
+Bring your passwords over from KeePass, Bitwarden, 1Password, LastPass or your browser.
 
 28
-00:01:56.669 --> 00:02:00.258
-The first time, the phone is let in with your recovery code,
+00:02:10.874 --> 00:02:14.213
+Everything on disk is encrypted, file names included,
 
 29
-00:02:00.258 --> 00:02:02.770
-or with your security key held against it.
+00:02:14.213 --> 00:02:17.551
+and the silo locks itself when you lock the computer.
 
 30
-00:02:03.220 --> 00:02:07.487
-Then it makes a key of its own, opened by your fingerprint or Face ID.
+00:02:19.151 --> 00:02:22.894
+The browser extension fills your logins in Chrome, Edge,
 
 31
-00:02:07.937 --> 00:02:13.270
-From now on, the phone and the computer stay in step. Sync starts as soon as you unlock.
+00:02:22.894 --> 00:02:26.703
+Brave and Firefox, and each fill is confirmed in the app.
 
 32
-00:02:14.870 --> 00:02:18.391
-On the phone, SilentSilo can also back up new photos,
+00:02:27.153 --> 00:02:32.721
+Your SSH keys sign from the silo, and auto-type enters a login into any program.
 
 33
-00:02:18.391 --> 00:02:21.846
-videos and contacts, encrypted before they leave it.
+00:02:34.321 --> 00:02:38.769
+Now the phone. Install SilentSilo from Google Play or the App Store,
 
 34
-00:02:22.296 --> 00:02:25.112
-And it fills your logins in apps and in the browser.
+00:02:38.769 --> 00:02:41.254
+and choose Set up from backup storage.
 
 35
-00:02:26.612 --> 00:02:33.119
-SilentSilo is free and open source, on Windows, macOS, Linux, Android and iPhone.
+00:02:41.704 --> 00:02:44.605
+Connect the same Google Drive and pick your silo.
 
 36
-00:02:33.569 --> 00:02:35.830
+00:02:45.055 --> 00:02:48.839
+The first time, the phone is let in with your recovery code,
+
+37
+00:02:48.839 --> 00:02:52.308
+a security key held against it, or the unlock password.
+
+38
+00:02:52.758 --> 00:02:57.025
+Then it makes a key of its own, opened by your fingerprint or Face ID.
+
+39
+00:02:57.475 --> 00:03:00.398
+From now on, the phone and the computer stay in step.
+
+40
+00:03:01.998 --> 00:03:07.075
+It backs up new photos, videos and contacts, encrypted before they leave the phone.
+
+41
+00:03:07.525 --> 00:03:12.709
+It fills your logins in apps and in the browser, and on Android it keeps your passkeys too.
+
+42
+00:03:14.309 --> 00:03:16.959
+Keep more than one copy: a second cloud,
+
+43
+00:03:16.959 --> 00:03:21.861
+a drive you usually leave unplugged, or a copy the app never deletes from.
+
+44
+00:03:22.311 --> 00:03:26.642
+The activity log records unlocks and changes, device by device.
+
+45
+00:03:27.092 --> 00:03:32.155
+And a small open tool gets your files out of the storage with just the recovery code,
+
+46
+00:03:32.155 --> 00:03:33.108
+without the app.
+
+47
+00:03:34.608 --> 00:03:41.115
+SilentSilo is free and open source, on Windows, macOS, Linux, Android and iPhone.
+
+48
+00:03:41.565 --> 00:03:43.826
 Download it at silentsilo.com.

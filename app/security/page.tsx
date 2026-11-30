@@ -116,14 +116,27 @@ export default function Security() {
         .
       </p>
 
-      <h2>Why there is no passphrase</h2>
+      <h2>Why the password is optional and held to a high bar</h2>
       <p>
         A silo is as strong as its weakest way in, and a password someone can
-        remember is far easier to guess than a key. So unlocking is tied to
-        hardware: a FIDO2 key, the TPM behind Windows Hello, the Secure
+        remember is far easier to guess than a key. So unlocking is built
+        around hardware: a FIDO2 key, the TPM behind Windows Hello, the Secure
         Enclave behind Touch ID and Face ID, the Android Keystore, or a
         phone&apos;s passkey over the QR code. The fallback is a generated
         160-bit recovery code you write on paper.
+      </p>
+      <p>
+        From desktop 1.7 and the phone apps 1.5 a silo can also open with an
+        unlock password. For it to work on every device, a copy of the
+        silo&apos;s key locked with the password sits in your storage, where
+        anyone with a copy can try guesses offline. So SilentSilo refuses a
+        password estimated under 10<sup>10</sup> guesses, warns under
+        10<sup>14</sup>, and makes each guess cost Argon2id with 256 MiB of
+        memory. A silo with a password needs its recovery code.{" "}
+        <Link href="/security/password/">
+          The unlock password, and why a key is safer
+        </Link>{" "}
+        has the numbers.
       </p>
 
       <h2>Protect the backup itself</h2>

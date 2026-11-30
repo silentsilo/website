@@ -75,8 +75,7 @@ export default function FirstSilo() {
 
       <h2 id="choose-how-it-unlocks">Choose how it unlocks</h2>
       <p>
-        There is no password. On <strong>Set up unlocking</strong> you pick
-        what opens the silo:
+        On <strong>Set up unlocking</strong> you pick what opens the silo:
       </p>
       <ul>
         <li>
@@ -91,6 +90,13 @@ export default function FirstSilo() {
         <li>
           <strong>Use your phone</strong>, on Windows 11: Windows shows a QR
           code, and your iPhone or Android phone becomes the key.
+        </li>
+        <li>
+          <strong>Use a password</strong>: one you choose, or the four-word
+          phrase the app suggests. It opens the silo on every device, and the
+          silo then needs its recovery code. We do not recommend it;{" "}
+          <Link href="/security/password/">the password page</Link> says
+          why.
         </li>
       </ul>
       <figure className="tut-shot">

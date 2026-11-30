@@ -14,43 +14,46 @@ type Platform = {
   state: string;
   /** The state on the narrow cards of the tall drawing. */
   short?: string;
-  unlock: string;
+  /** The ways in, shown as chips; the unlock password works everywhere. */
+  unlock: string[];
   live: boolean;
   kind: "desktop" | "phone";
 };
 
+const PASSWORD = "Password";
+
 const WINDOWS: Platform = {
   name: "Windows",
   state: "Available now",
-  unlock: "Windows Hello · phone · security key",
+  unlock: ["Windows Hello", "Phone", "Security key", PASSWORD],
   live: true,
   kind: "desktop",
 };
 const MACOS: Platform = {
   name: "macOS",
   state: "Available now",
-  unlock: "Touch ID · security key",
+  unlock: ["Touch ID", "Security key", PASSWORD],
   live: true,
   kind: "desktop",
 };
 const LINUX: Platform = {
   name: "Linux",
   state: "Available now",
-  unlock: "Security key",
+  unlock: ["Security key", PASSWORD],
   live: true,
   kind: "desktop",
 };
 const ANDROID: Platform = {
   name: "Android",
   state: "Available now",
-  unlock: "Fingerprint · security key",
+  unlock: ["Fingerprint", "Security key", PASSWORD],
   live: true,
   kind: "phone",
 };
 const IOS: Platform = {
   name: "iOS",
   state: "Available now",
-  unlock: "Face ID · security key",
+  unlock: ["Face ID", "Security key", PASSWORD],
   live: true,
   kind: "phone",
 };
@@ -180,10 +183,13 @@ function Device({
   w: number;
   h: number;
 }) {
+  // Room for two rows of chips on every card, so the rules line up in a row.
+  const rule = 60;
   return (
     <g className={p.live ? "how-device is-live" : "how-device is-planned"}>
       <rect className="how-card" x={x} y={y} width={w} height={h} rx="20" />
-      <DeviceIcon kind={p.kind} x={x + 22} y={y + 26} />
+      <rect className="how-tile" x={x + 16} y={y + 16} width="54" height="48" rx="14" />
+      <DeviceIcon kind={p.kind} x={x + 22} y={y + (p.kind === "desktop" ? 23 : 26)} />
       <text className="how-name" x={x + 82} y={y + 40}>
         {p.name}
       </text>
@@ -196,14 +202,21 @@ function Device({
       <line
         className="how-card-rule"
         x1={x + 18}
-        y1={y + h - 38}
+        y1={y + h - rule}
         x2={x + w - 18}
-        y2={y + h - 38}
+        y2={y + h - rule}
       />
-      <KeyGlyph x={x + 22} y={y + h - 23} />
-      <text className="how-unlock" x={x + 46} y={y + h - 15}>
-        {p.unlock}
-      </text>
+      <KeyGlyph x={x + 20} y={y + h - rule + 15} />
+      {/* HTML, so the chips wrap to the card on their own. */}
+      <foreignObject x={x + 42} y={y + h - rule + 6} width={w - 54} height={rule - 6}>
+        <div className="how-ways">
+          {p.unlock.map((way) => (
+            <span key={way} className={way === PASSWORD ? "how-way how-way-password" : "how-way"}>
+              {way}
+            </span>
+          ))}
+        </div>
+      </foreignObject>
     </g>
   );
 }
@@ -580,25 +593,38 @@ function Sees({
   );
 }
 
-function Keys({ x, y }: { x: number; y: number }) {
+/** The ways in that work on every device, centred under the drawing and
+ *  wrapping where it is narrow. */
+function Keys({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return (
-    <g className="how-keys" transform={`translate(${x} ${y})`}>
-      <g className="how-glyph how-glyph-key">
-        <rect x="0" y="4" width="30" height="16" rx="5" />
-        <circle cx="23" cy="12" r="3" />
-        <path d="M30 10h5v4h-5" />
-      </g>
-      <text x="46" y="17">
-        Security key
-      </text>
-      <g className="how-glyph how-glyph-paper" transform="translate(152 0)">
-        <path d="M0 0h18l6 6v18H0z" />
-        <path d="M18 0v6h6M5 12h14M5 17h10" />
-      </g>
-      <text x="186" y="17">
-        Recovery code on paper
-      </text>
-    </g>
+    <foreignObject x={x} y={y} width={w} height={h}>
+      <div className="how-legend">
+        <span className="how-legend-item">
+          <svg viewBox="0 0 36 24" aria-hidden="true">
+            <rect x="1" y="4" width="30" height="16" rx="5" />
+            <circle cx="24" cy="12" r="3" />
+            <path d="M31 10h4v4h-4" />
+          </svg>
+          Security key
+        </span>
+        <span className="how-legend-item how-legend-password">
+          <svg viewBox="0 0 36 24" aria-hidden="true">
+            <rect x="1" y="4" width="34" height="16" rx="5" />
+            <circle cx="10" cy="12" r="1.7" />
+            <circle cx="18" cy="12" r="1.7" />
+            <circle cx="26" cy="12" r="1.7" />
+          </svg>
+          Unlock password
+        </span>
+        <span className="how-legend-item how-legend-paper">
+          <svg viewBox="0 0 36 24" aria-hidden="true">
+            <path d="M8 0h16l6 6v18H8z" />
+            <path d="M24 0v6h6M13 12h12M13 17h8" />
+          </svg>
+          Recovery code on paper
+        </span>
+      </div>
+    </foreignObject>
   );
 }
 
@@ -648,6 +674,10 @@ function Defs({
       >
         <stop offset="0" style={{ stopColor: "var(--how-link-1)" }} />
         <stop offset="1" style={{ stopColor: "var(--how-link-2)" }} />
+      </linearGradient>
+      <linearGradient id={`${id}-card`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style={{ stopColor: "var(--how-card-1)" }} />
+        <stop offset="1" style={{ stopColor: "var(--surface)" }} />
       </linearGradient>
       <radialGradient id={`${id}-halo`}>
         <stop offset="0" style={{ stopColor: "var(--how-halo)" }} />
@@ -703,7 +733,7 @@ const DESC =
   "Each device encrypts on its own and writes to storage you choose: your OneDrive, Google Drive, Dropbox or iCloud Drive, an S3 " +
   "bucket, WebDAV, an SFTP server or a folder. The storage keeps your files, names and passwords only in encrypted form; it sees sizes, times, key labels, content hashes and the silo folder's name, but cannot read your file names, contents " +
   "or passwords. A change made on one device is sealed there, stored, and pulled by every other device; there is no " +
-  "SilentSilo server in between. You unlock with a security key or the device's biometrics, and a " +
+  "SilentSilo server in between. You unlock with a security key, the device's biometrics or an unlock password, and a " +
   "recovery code on paper is the fallback. Windows, macOS, Linux, Android and iOS are available now. " +
   "The browser extension for Chrome, Edge, Brave and Firefox works with the desktop app on Windows, Linux and macOS: it fills passwords through the desktop app, never from storage.";
 
@@ -718,9 +748,9 @@ function Wide() {
   const toLinux = "M560 350 V 308";
   const macUp = "M830 308 C 830 334, 670 326, 670 350";
   const toMac = "M670 350 C 670 326, 830 334, 830 308";
-  const win: Box = { x: 165, y: 196, w: 250, h: 112, rx: 20 };
-  const linux: Box = { x: 435, y: 196, w: 250, h: 112, rx: 20 };
-  const mac: Box = { x: 705, y: 196, w: 250, h: 112, rx: 20 };
+  const win: Box = { x: 165, y: 180, w: 250, h: 128, rx: 20 };
+  const linux: Box = { x: 435, y: 180, w: 250, h: 128, rx: 20 };
+  const mac: Box = { x: 705, y: 180, w: 250, h: 128, rx: 20 };
   const phone: Box = { x: 50, y: 507, w: 250, h: 128, rx: 20 };
   const { phone: first, desk: second } = ACTS;
   return (
@@ -733,7 +763,7 @@ function Wide() {
       <title id="how-title-w">How SilentSilo works</title>
       <desc id="how-desc-w">{DESC}</desc>
       <Defs id="w" from={[290, 308]} to={[450, 350]} from2={[300, 571]} to2={[390, 571]} />
-      <style>{`.how-wide .how-hub-box{fill:url(#w-hub)} .how-wide .how-link.is-live{stroke:url(#w-link)} .how-wide .how-link.is-live.how-link-2{stroke:url(#w-link2)} .how-wide .how-halo{fill:url(#w-halo)}`}</style>
+      <style>{`.how-wide .is-live .how-card{fill:url(#w-card)} .how-wide .how-hub-box{fill:url(#w-hub)} .how-wide .how-link.is-live{stroke:url(#w-link)} .how-wide .how-link.is-live.how-link-2{stroke:url(#w-link2)} .how-wide .how-halo{fill:url(#w-halo)}`}</style>
 
       <ellipse className="how-halo" cx="560" cy="571" rx="430" ry="280" />
       <ellipse className="how-orbit" cx="560" cy="571" rx="465" ry="240" />
@@ -749,10 +779,10 @@ function Wide() {
 
       {/* The extension over the computer row: live to every computer,
           never to a phone. */}
-      <path className="how-link is-live" d="M560 162 V 180 H 290 V 196" />
-      <path className="how-link is-live" d="M560 180 H 830 V 196" />
-      <path className="how-link is-live" d="M560 180 V 196" />
-      <Extension x={435} y={70} w={250} state="With the desktop app" browsers={LIVE_BROWSERS} live />
+      <path className="how-link is-live" d="M435 110 C 300 110, 290 130, 290 180" />
+      <path className="how-link is-live" d="M685 110 C 820 110, 830 130, 830 180" />
+      <path className="how-link is-live" d="M560 156 V 180" />
+      <Extension x={435} y={64} w={250} state="With the desktop app" browsers={LIVE_BROWSERS} live />
 
       <path className="how-link is-live" d={deskUp} />
       <path className="how-link is-live how-link-2" d={phoneUp} />
@@ -762,9 +792,9 @@ function Wide() {
 
       <Hub id="w" x={390} y={350} w={340} />
 
-      <Device p={WINDOWS} x={165} y={196} w={250} h={112} />
-      <Device p={LINUX} x={435} y={196} w={250} h={112} />
-      <Device p={MACOS} x={705} y={196} w={250} h={112} />
+      <Device p={WINDOWS} x={165} y={180} w={250} h={128} />
+      <Device p={LINUX} x={435} y={180} w={250} h={128} />
+      <Device p={MACOS} x={705} y={180} w={250} h={128} />
       <Device p={ANDROID} x={50} y={507} w={250} h={128} />
       <Device p={IOS} x={820} y={507} w={250} h={128} />
 
@@ -814,7 +844,7 @@ function Wide() {
       />
 
       <Sees x={560} y={840} anchor="middle" />
-      <Keys x={392} y={888} />
+      <Keys x={160} y={874} w={800} h={44} />
     </svg>
   );
 }
@@ -836,14 +866,14 @@ function Tall() {
   return (
     <svg
       className="how-svg how-tall"
-      viewBox={`0 0 400 ${174 + cards + 290}`}
+      viewBox={`0 0 400 ${174 + cards + 320}`}
       role="img"
       aria-labelledby="how-title-t how-desc-t"
     >
       <title id="how-title-t">How SilentSilo works</title>
       <desc id="how-desc-t">{DESC}</desc>
       <Defs id="t" from={[200, 150]} to={[200, 222]} from2={[249, cards]} to2={[235, top]} />
-      <style>{`.how-tall .how-hub-box{fill:url(#t-hub)} .how-tall .how-link.is-live{stroke:url(#t-link)} .how-tall .how-link.is-live.how-link-2{stroke:url(#t-link2)} .how-tall .how-halo{fill:url(#t-halo)}`}</style>
+      <style>{`.how-tall .is-live .how-card{fill:url(#t-card)} .how-tall .how-hub-box{fill:url(#t-hub)} .how-tall .how-link.is-live{stroke:url(#t-link)} .how-tall .how-link.is-live.how-link-2{stroke:url(#t-link2)} .how-tall .how-halo{fill:url(#t-halo)}`}</style>
 
       <FlowCaption cx={200} y={18} />
       <Extension x={70} y={62} w={260} state="With the desktop app" browsers={LIVE_BROWSERS} live />
@@ -922,7 +952,7 @@ function Tall() {
         <Ring box={small(249)} points={arrived(second.down[1])} />
 
         <Sees x={200} y={cards + 150} anchor="middle" stack />
-        <Keys x={30} y={cards + 250} />
+        <Keys x={0} y={cards + 238} w={400} h={86} />
       </g>
     </svg>
   );
@@ -949,8 +979,8 @@ export function HowItWorks() {
         <li>
           <strong>Your keys</strong>
           <span>
-            a security key or the device&apos;s own biometrics, and a recovery
-            code on paper.
+            a security key, the device&apos;s own biometrics or an unlock
+            password, and a recovery code on paper.
           </span>
         </li>
       </ul>

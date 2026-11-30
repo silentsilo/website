@@ -16,3 +16,12 @@ if (latest.version !== offered) {
 }
 if (/-/.test(offered)) throw new Error(`a prerelease (${offered}) never goes in latest.json`);
 console.log(`latest.json: ${offered}`);
+
+// Pages the apps link to by address. Removing one breaks a link in every
+// installed copy.
+import { existsSync } from "node:fs";
+for (const page of ["security/password"]) {
+  if (!existsSync(new URL(`../app/${page}/page.tsx`, import.meta.url))) {
+    throw new Error(`app/${page}: the apps link to /${page}/, keep the page`);
+  }
+}

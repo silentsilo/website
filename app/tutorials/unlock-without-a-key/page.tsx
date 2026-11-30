@@ -136,8 +136,8 @@ export default function UnlockWithoutAKey() {
       <p>
         On the phone itself, the fingerprint opens the silo, or Face ID on
         the iPhone. The phone joins a silo that already exists with its
-        recovery code (or a security key, over NFC or, on Android, USB),
-        then makes a key of its own in its secure hardware, released by the
+        recovery code, a security key (over NFC or, on Android, USB) or the
+        silo&apos;s unlock password, then makes a key of its own in its secure hardware, released by the
         fingerprint or face. The <Link href="/tutorials/phone/">phone guide</Link> goes through
         it.
       </p>
@@ -145,8 +145,9 @@ export default function UnlockWithoutAKey() {
       <h2 id="linux">Linux</h2>
       <p>
         Linux has no built-in equivalent the app can use, so on Linux a silo
-        opens with a security key; the recovery code gets you in to enrol
-        one. Any FIDO2 key with the <code>hmac-secret</code> extension and
+        opens with a security key, or with an{" "}
+        <Link href="/tutorials/unlock-password/">unlock password</Link>; the
+        recovery code gets you in to enrol a key. Any FIDO2 key with the <code>hmac-secret</code> extension and
         a PIN works, and the app asks for the PIN. A key without one needs a
         PIN set first.
       </p>
@@ -173,8 +174,12 @@ export default function UnlockWithoutAKey() {
         </li>
       </ul>
       <p>
-        There is no password to fall back on, deliberately: the{" "}
-        <Link href="/security/">security page</Link> explains why.
+        A silo can also open with an unlock password, from desktop 1.7 and
+        the phone apps 1.5. It is weaker than every way above:{" "}
+        <Link href="/security/password/">
+          the unlock password, and why a key is safer
+        </Link>{" "}
+        explains why, in numbers.
       </p>
       <MoreGuides />
     </main>

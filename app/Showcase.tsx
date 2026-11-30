@@ -111,7 +111,7 @@ const WINDOWS_SHOTS: Shot[] = [
     height: 1600,
     alt: "The unlock screen waiting for a security key to be touched",
     caption:
-      "No master password to forget, and none for anyone else to take. A key you touch, Windows Hello or your phone, with a code on paper as the only way back.",
+      "No password unless you want one. A key you touch, Windows Hello or your phone, with a code on paper as the way back.",
   },
   {
     id: "keys",
@@ -198,7 +198,7 @@ const MAC_WORDS: Record<string, Partial<Shot>> = {
     hint: "A key or Touch ID",
     alt: "The unlock screen, where macOS shows its own Touch ID prompt",
     caption:
-      "No master password to forget, and none for anyone else to take. A key you touch or your fingerprint on Touch ID, with a code on paper as the only way back.",
+      "No password unless you want one. A key you touch or your fingerprint on Touch ID, with a code on paper as the way back.",
   },
   keys: {
     alt: "The unlocking settings listing a YubiKey and Touch ID, with a form to add another key",

@@ -1,5 +1,6 @@
 import {
   ArrowSquareIn,
+  Asterisk,
   Browser,
   Cloud,
   Database,
@@ -183,6 +184,15 @@ export const FURTHER: Guide[] = [
       "The extension for Chrome, Edge, Brave and Firefox. Fill and save logins, each confirmed in the app.",
     meta: ["Desktop app"],
     icon: <Browser weight="duotone" />,
+  },
+  {
+    href: "/tutorials/unlock-password/",
+    title: "Unlock with a password",
+    short: "With a password",
+    what:
+      "An optional password that opens the silo on every device: set it, change it, remove it, and what to do if you forget it.",
+    meta: ["Desktop 1.7, phones 1.5"],
+    icon: <Asterisk weight="duotone" />,
   },
   {
     href: "/tutorials/unlock-without-a-key/",

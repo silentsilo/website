@@ -36,6 +36,7 @@
   --how-chip: #f6f7fa;
   --how-listing: #f2f4f8;
   --how-glow: rgba(124, 58, 237, 0.18);
+  --how-card-1: #faf8ff;
   --how-landed: rgba(4, 120, 87, 0.12);
   --grad-text: linear-gradient(100deg, #6d28d9 0%, #4f46e5 55%, #0e7490 100%);
   --edge: inset 0 1px 0 rgba(255, 255, 255, 0.7);
@@ -76,6 +77,7 @@
   --how-chip: rgba(255, 255, 255, 0.04);
   --how-listing: rgba(5, 7, 14, 0.55);
   --how-glow: rgba(139, 92, 246, 0.3);
+  --how-card-1: #1b1830;
   --how-landed: rgba(52, 211, 153, 0.14);
   --grad-text: linear-gradient(100deg, #c4b5fd 0%, #a5b4fc 50%, #67e8f9 100%);
   --edge: inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -104,6 +106,7 @@
     --code-bg: #1a2030;
     --header-bg: rgba(11, 14, 22, 0.9);
     --how-glow: rgba(139, 92, 246, 0.3);
+    --how-card-1: #1b1830;
     --grad-text: linear-gradient(100deg, #c4b5fd 0%, #a5b4fc 50%, #67e8f9 100%);
     --edge: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     color-scheme: dark;
@@ -3712,6 +3715,93 @@ code {
 .how-wide {
   max-width: 1120px;
   margin: 0 auto;
+}
+
+/* The icon on a tinted tile, as an app icon sits. */
+.how-tile {
+  fill: var(--accent-soft);
+  stroke: var(--accent-line);
+  stroke-width: 1;
+}
+
+.how-link.is-live {
+  filter: drop-shadow(0 0 3px var(--how-glow));
+}
+
+/* Unlock methods on a card: chips that wrap to its width. */
+.how-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-content: flex-start;
+  height: 100%;
+}
+
+.how-way {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--how-chip);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 520;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.how-way-password {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* What opens a silo on every device, under the drawing. */
+.how-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+.how-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.how-legend-item svg {
+  width: 30px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.how-legend-password {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.how-legend-paper svg {
+  stroke: var(--accent);
+}
+
+.how-tall .how-legend-item {
+  font-size: 15px;
+  height: 36px;
 }
 
 /* ── Motion off ── */
