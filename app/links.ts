@@ -23,7 +23,7 @@ export const RELEASED = true;
  * the file names carry the version: one string per release, every name
  * built from it.
  */
-export const LATEST_VERSION = "1.7.0";
+export const LATEST_VERSION = "1.8.0";
 export const LATEST_TAG = `v${LATEST_VERSION}`;
 
 const LATEST_DOWNLOAD = `${REPO}/releases/latest/download`;
@@ -73,11 +73,11 @@ export const LATEST_INSTALLER_SIG = `${LATEST_INSTALLER}.sig`;
  * each release; the report URL is built from the hash.
  */
 export const INSTALLER_SHA256 =
-  "9206e7a5c04518f0a37b21c20281cb657e09ec983bfcfe5d1f48dbf81b59d7ea";
+  "4cc7b2f52f924da7bc2bda14fd27af9d705bbeacbc49b0143065d25fa0b0852e";
 export const VIRUSTOTAL_REPORT = `https://www.virustotal.com/gui/file/${INSTALLER_SHA256}`;
 export const VIRUSTOTAL_DETECTIONS: number = 0;
 export const VIRUSTOTAL_ENGINES = 68;
-export const VIRUSTOTAL_SCANNED = "30 November 2026";
+export const VIRUSTOTAL_SCANNED = "6 December 2026";
 
 /**
  * The Android app, on Google Play. The store delivers its updates, so there

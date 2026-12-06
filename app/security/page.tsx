@@ -168,6 +168,27 @@ export default function Security() {
         installed.
       </p>
 
+      <h2 id="quantum-computers">Quantum computers</h2>
+      <p>
+        File contents, names and passwords are encrypted with AES-256, which
+        no known quantum attack breaks. Connections to S3, WebDAV, OneDrive,
+        Dropbox and Google Drive ask for a hybrid post-quantum key exchange
+        (ML-KEM) first, and use it when the server supports it.
+      </p>
+      <p>
+        From desktop 1.8, no unlock key can be computed from what storage
+        holds: a Touch ID key also uses a secret kept on the Mac, and the
+        activity log is sealed with X-Wing (ML-KEM-768 with X25519). A Touch ID
+        key added before 1.8 has to be added again, and the app asks for it.
+        Face ID on the iPhone gets the same change in the next phone release.
+        A copy of your storage taken before the change stays as it was. What
+        such a copy would give a quantum computer, object by object, is in{" "}
+        <a href="https://github.com/silentsilo/core/blob/main/docs/CRYPTO.md#quantum-computers">
+          CRYPTO.md
+        </a>
+        .
+      </p>
+
       <h2>No independent audit yet</h2>
       <p>
         No outside firm has audited SilentSilo. The cryptography is specified
