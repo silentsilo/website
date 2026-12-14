@@ -1,3 +1,8 @@
+import { LATEST_VERSION } from "./links";
+
+/** Changes with each release, so a browser fetches the retaken shots at once. */
+const V = `?v=${LATEST_VERSION}`;
+
 /**
  * A screenshot of the app in the site's own theme. Both are in the page and
  * CSS shows one (`.only-light`, `.only-dark`), so switching the theme swaps
@@ -37,11 +42,11 @@ export function ThemedImg({
         <img
           key={`${base}-${theme}`}
           className={`only-${theme}${className ? ` ${className}` : ""}`}
-          src={`${base}-${theme}-${large ? widths[1] : widths[0]}.webp`}
+          src={`${base}-${theme}-${large ? widths[1] : widths[0]}.webp${V}`}
           srcSet={
             large
               ? undefined
-              : `${base}-${theme}-${widths[0]}.webp ${widths[0]}w, ${base}-${theme}-${widths[1]}.webp ${widths[1]}w`
+              : `${base}-${theme}-${widths[0]}.webp${V} ${widths[0]}w, ${base}-${theme}-${widths[1]}.webp${V} ${widths[1]}w`
           }
           sizes={large ? undefined : sizes}
           alt={alt}

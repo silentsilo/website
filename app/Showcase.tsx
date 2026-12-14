@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { LATEST_VERSION } from "./links";
 
 import {
   ArrowCounterClockwise,
@@ -478,7 +479,7 @@ export function Showcase() {
       const near = SHOTS[(active + dir + SHOTS.length) % SHOTS.length];
       if (near) {
         const theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-        new Image().src = `${near.base}-${theme}-${widthsOf(near)[0]}.webp`;
+        new Image().src = `${near.base}-${theme}-${widthsOf(near)[0]}.webp?v=${LATEST_VERSION}`;
       }
     }
   }, [active, SHOTS]);

@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { LATEST_VERSION } from "./links";
+
 const BASE = "/video/silentsilo-intro";
+/** Changes with each release, so a remade film is fetched at once. */
+const V = `?v=${LATEST_VERSION}`;
 
 /**
  * The presentation film, in the site's theme. Both players are in the page
@@ -62,13 +66,13 @@ export function IntroFilm() {
             playsInline
             width={1920}
             height={1080}
-            poster={`${name}-poster.webp`}
+            poster={`${name}-poster.webp${V}`}
             onPlay={() => setStarted(true)}
             onClick={started ? undefined : play}
           >
-            <source src={`${name}.webm`} type="video/webm" />
-            <source src={`${name}.mp4`} type="video/mp4" />
-            <track kind="captions" src={`${BASE}.en.vtt`} srcLang="en" label="English" default />
+            <source src={`${name}.webm${V}`} type="video/webm" />
+            <source src={`${name}.mp4${V}`} type="video/mp4" />
+            <track kind="captions" src={`${BASE}.en.vtt${V}`} srcLang="en" label="English" default />
           </video>
         );
       })}
@@ -80,7 +84,7 @@ export function IntroFilm() {
             </svg>
           </span>
           Watch the film
-          <span className="film-play-time">3:46</span>
+          <span className="film-play-time">3:52</span>
         </button>
       )}
     </div>

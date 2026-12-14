@@ -97,97 +97,105 @@ The silo is ready.
 Drop in files and folders, and open them with a double-click.
 
 25
-00:01:53.118 --> 00:01:58.985
-Logins, cards, notes and two-factor codes live under Passwords, with earlier versions kept.
+00:01:53.118 --> 00:01:57.790
+When a file is replaced, its earlier versions are kept, to save or restore.
 
 26
-00:01:59.435 --> 00:02:04.363
-Health points out reused and weak passwords, and logins found in known breaches.
+00:01:58.240 --> 00:02:02.258
+Logins, cards, notes and two-factor codes live under Passwords,
 
 27
-00:02:04.813 --> 00:02:10.424
-Bring your passwords over from KeePass, Bitwarden, 1Password, LastPass or your browser.
+00:02:02.258 --> 00:02:04.299
+with their earlier versions too.
 
 28
-00:02:10.874 --> 00:02:14.213
-Everything on disk is encrypted, file names included,
+00:02:04.749 --> 00:02:09.677
+Health points out reused and weak passwords, and logins found in known breaches.
 
 29
-00:02:14.213 --> 00:02:17.551
-and the silo locks itself when you lock the computer.
+00:02:10.127 --> 00:02:15.738
+Bring your passwords over from KeePass, Bitwarden, 1Password, LastPass or your browser.
 
 30
-00:02:19.151 --> 00:02:22.894
-The browser extension fills your logins in Chrome, Edge,
+00:02:16.188 --> 00:02:19.526
+Everything on disk is encrypted, file names included,
 
 31
-00:02:22.894 --> 00:02:26.703
-Brave and Firefox, and each fill is confirmed in the app.
+00:02:19.526 --> 00:02:22.865
+and the silo locks itself when you lock the computer.
 
 32
-00:02:27.153 --> 00:02:32.721
-Your SSH keys sign from the silo, and auto-type enters a login into any program.
+00:02:24.465 --> 00:02:28.208
+The browser extension fills your logins in Chrome, Edge,
 
 33
-00:02:34.321 --> 00:02:38.769
-Now the phone. Install SilentSilo from Google Play or the App Store,
+00:02:28.208 --> 00:02:32.017
+Brave and Firefox, and each fill is confirmed in the app.
 
 34
-00:02:38.769 --> 00:02:41.254
-and choose Set up from backup storage.
+00:02:32.467 --> 00:02:38.035
+Your SSH keys sign from the silo, and auto-type enters a login into any program.
 
 35
-00:02:41.704 --> 00:02:44.605
-Connect the same Google Drive and pick your silo.
+00:02:39.635 --> 00:02:44.083
+Now the phone. Install SilentSilo from Google Play or the App Store,
 
 36
-00:02:45.055 --> 00:02:48.839
-The first time, the phone is let in with your recovery code,
+00:02:44.083 --> 00:02:46.568
+and choose Set up from backup storage.
 
 37
-00:02:48.839 --> 00:02:52.308
-a security key held against it, or the unlock password.
+00:02:47.018 --> 00:02:49.919
+Connect the same Google Drive and pick your silo.
 
 38
-00:02:52.758 --> 00:02:57.025
-Then it makes a key of its own, opened by your fingerprint or Face ID.
+00:02:50.369 --> 00:02:54.153
+The first time, the phone is let in with your recovery code,
 
 39
-00:02:57.475 --> 00:03:00.398
-From now on, the phone and the computer stay in step.
+00:02:54.153 --> 00:02:57.622
+a security key held against it, or the unlock password.
 
 40
-00:03:01.998 --> 00:03:07.075
-It backs up new photos, videos and contacts, encrypted before they leave the phone.
+00:02:58.072 --> 00:03:02.339
+Then it makes a key of its own, opened by your fingerprint or Face ID.
 
 41
-00:03:07.525 --> 00:03:12.709
-It fills your logins in apps and in the browser, and on Android it keeps your passkeys too.
+00:03:02.789 --> 00:03:05.712
+From now on, the phone and the computer stay in step.
 
 42
-00:03:14.309 --> 00:03:16.959
-Keep more than one copy: a second cloud,
+00:03:07.312 --> 00:03:12.389
+It backs up new photos, videos and contacts, encrypted before they leave the phone.
 
 43
-00:03:16.959 --> 00:03:21.861
-a drive you usually leave unplugged, or a copy the app never deletes from.
+00:03:12.839 --> 00:03:18.023
+It fills your logins in apps and in the browser, and on Android it keeps your passkeys too.
 
 44
-00:03:22.311 --> 00:03:26.642
-The activity log records unlocks and changes, device by device.
+00:03:19.623 --> 00:03:23.097
+Back up to more than one destination: a second cloud,
 
 45
-00:03:27.092 --> 00:03:32.155
-And a small open tool gets your files out of the storage with just the recovery code,
+00:03:23.097 --> 00:03:27.751
+a drive you usually leave unplugged, or one the app never deletes from.
 
 46
-00:03:32.155 --> 00:03:33.108
-without the app.
+00:03:28.201 --> 00:03:32.532
+The activity log records unlocks and changes, device by device.
 
 47
-00:03:34.608 --> 00:03:41.115
-SilentSilo is free and open source, on Windows, macOS, Linux, Android and iPhone.
+00:03:32.982 --> 00:03:38.045
+And a small open tool gets your files out of the storage with just the recovery code,
 
 48
-00:03:41.565 --> 00:03:43.826
+00:03:38.045 --> 00:03:38.998
+without the app.
+
+49
+00:03:40.498 --> 00:03:47.005
+SilentSilo is free and open source, on Windows, macOS, Linux, Android and iPhone.
+
+50
+00:03:47.455 --> 00:03:49.716
 Download it at silentsilo.com.
