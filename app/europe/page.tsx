@@ -269,14 +269,14 @@ export default function Europe() {
       <h2 id="a-setup-that-stays-in-europe">A setup that stays in Europe</h2>
       <ol>
         <li>
-          The main copy with a European provider from the first table, in a
-          European location.
+          One destination with a European provider from the first table, in
+          a European location.
         </li>
         <li>
-          A second copy on another kind of storage: a drive or a NAS at home
-          or in the office, or a second European provider. Under{" "}
+          A second destination on another kind of storage: a drive or a NAS
+          at home or in the office, or a second European provider. Under{" "}
           <strong>Settings &gt; Backup</strong>, press{" "}
-          <strong>Add another copy</strong>.
+          <strong>Add a backup destination</strong>.
         </li>
         <li>
           If the silo matters, make one of them a{" "}

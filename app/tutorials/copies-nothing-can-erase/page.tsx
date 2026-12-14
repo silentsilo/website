@@ -112,9 +112,9 @@ export default function ImmutableCopies() {
         </li>
         <li>
           In SilentSilo, open <strong>Settings &gt; Backup</strong>, press{" "}
-          <strong>Add another copy</strong>, fill in the bucket and tick{" "}
-          <strong>Never-delete copy</strong>. The app then never sends it a
-          delete. It also checks that the bucket has object lock and warns you
+          <strong>Add a backup destination</strong>, fill in the bucket and
+          tick <strong>Never-delete copy</strong>. The app then never sends
+          it a delete, from any device of the silo. It also checks that the bucket has object lock and warns you
           if not; on Amazon S3 the key needs the permissions listed in the{" "}
           <Link href="/tutorials/backup-s3/">S3 guide</Link> for that check.
         </li>
@@ -161,7 +161,7 @@ export default function ImmutableCopies() {
       <h3>Burning a silo</h3>
       <ol>
         <li>
-          In <strong>Settings &gt; Backup</strong>, add a <strong>Drive or NAS folder</strong> on your disk as another copy and let it fill. It
+          In <strong>Settings &gt; Backup</strong>, add a <strong>Drive or NAS folder</strong> on your disk as another destination, then press <strong>Fill</strong> on its row and let it finish. It
           holds <code>vault.json</code>, <code>recovery.env</code> and the{" "}
           <code>keys/</code>, <code>snapshots/</code>, <code>ops/</code> and{" "}
           <code>blobs/</code> folders. All of them are needed.

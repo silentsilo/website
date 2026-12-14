@@ -72,8 +72,9 @@ export default function BackupKDrive() {
       <h2 id="set-it-up-in-the-app">Set it up in the app</h2>
       <ol>
         <li>
-          Unlock the silo and open <strong>Settings &gt; Backup</strong>, or
-          press <strong>Add another copy</strong> for a second copy.
+          Unlock the silo and open <strong>Settings &gt; Backup</strong>. If
+          the silo already backs up somewhere, press{" "}
+          <strong>Add a backup destination</strong>.
         </li>
         <li>
           Choose <strong>WebDAV server</strong>, then under{" "}
@@ -90,22 +91,22 @@ export default function BackupKDrive() {
           <strong>Password</strong>, the app password.
         </li>
         <li>
-          Press <strong>Test connection</strong>: the app writes a small file,
-          reads it back and deletes it. Then <strong>Save and connect</strong>,
-          or <strong>Add this copy</strong>.
+          Press <strong>Add this destination</strong>. The app writes a small
+          test file first, so an app password that cannot write is caught
+          before anything is saved.
         </li>
       </ol>
       <p>
         The app builds the address{" "}
         <code>https://123456.connect.kdrive.infomaniak.com/SilentSilo/Personal</code>{" "}
-        from what you typed, for a silo named Personal. The settings show it as a WebDAV copy, and{" "}
+        from what you typed, for a silo named Personal. The settings show it as a WebDAV destination, and{" "}
         <strong>Edit</strong> opens the kDrive form again.
       </p>
 
       <h2 id="on-a-phone">On a phone</h2>
       <p>
         The phone app has no kDrive form, but it takes the same address. In{" "}
-        <strong>Silo &gt; Backup storage</strong>, or under{" "}
+        <strong>Silo &gt; Backup destinations</strong>, or under{" "}
         <strong>Where is the backup?</strong> when you set the silo up on the
         phone, choose <strong>WebDAV</strong> and enter the address the
         computer built, with your Infomaniak email and the app password. Use

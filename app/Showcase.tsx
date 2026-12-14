@@ -7,6 +7,7 @@ import {
   Browser,
   ClockCounterClockwise,
   CloudArrowUp,
+  Files,
   Fingerprint,
   FolderSimple,
   Heartbeat,
@@ -61,9 +62,21 @@ const WINDOWS_SHOTS: Shot[] = [
     base: "/shots/files",
     width: 2400,
     height: 1600,
-    alt: "The file explorer with a PDF selected and its details beside it: dates, backup status and the three copies that hold it",
+    alt: "The file explorer with a PDF selected and its details beside it: dates, backup status and the three backup destinations that hold it",
     caption:
-      "Grid or list, drag and drop, search across the whole silo. The details beside the list say which of your copies hold each file. Names are encrypted at rest; between unlocks the index stays on disk as an encrypted working copy.",
+      "Grid or list, drag and drop, search across the whole silo. The details beside the list say which of your backup destinations hold each file. Names are encrypted at rest; between unlocks the index stays on disk as an encrypted working copy.",
+  },
+  {
+    id: "versions",
+    tab: "Versions",
+    hint: "Earlier versions of a file",
+    icon: <Files weight="duotone" />,
+    base: "/shots/versions",
+    width: 2400,
+    height: 1600,
+    alt: "A PDF's details with its earlier versions, each with the date, the device that wrote it, Save a copy and Restore",
+    caption:
+      "When a file's content is replaced, the version it had is kept, with the date and the device that wrote it. Save one as a copy or restore it; restoring keeps the current content as an earlier version too. 10 per file by default.",
   },
   {
     id: "credentials",
@@ -152,14 +165,14 @@ const WINDOWS_SHOTS: Shot[] = [
   {
     id: "backup",
     tab: "Backup",
-    hint: "Every copy and how current",
+    hint: "Every destination and how current",
     icon: <CloudArrowUp weight="duotone" />,
     base: "/shots/backup",
     width: 2400,
     height: 1600,
-    alt: "The backup page, connected to a folder, with the list of copies below it",
+    alt: "The backup destinations: a folder, an external disk and a Google Drive, each with how current it is",
     caption:
-      "Point it at a bucket, a share or a folder you already own. It lists every copy and how current each one is, and file contents and names are encrypted before they leave.",
+      "Back up to a bucket, a share, a folder or a cloud drive you already own, or to several. Each destination shows how current it is and can be filled from another. File contents and names are encrypted before they leave.",
   },
   {
     id: "kit",
@@ -292,15 +305,15 @@ const ANDROID_SHOTS: Shot[] = [
   },
   {
     id: "storage",
-    tab: "Storage",
-    hint: "Where the copies live",
+    tab: "Destinations",
+    hint: "Where the silo backs up",
     icon: <CloudArrowUp weight="duotone" />,
     base: "/shots/android-storage",
     width: 1080,
     height: 1920,
-    alt: "Backup storage on Android: an SFTP server as the main copy and a Google Drive as another",
+    alt: "Backup destinations on Android: an SFTP server and a Google Drive, with how many earlier versions of each file are kept",
     caption:
-      "The same storage as the computer: an SFTP server here, with a second copy in Google Drive.",
+      "The same destinations as the computer: an SFTP server here and a Google Drive. Below them, how many earlier versions of each file the silo keeps.",
     phone: true,
   },
   {

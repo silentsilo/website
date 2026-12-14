@@ -89,15 +89,14 @@ export default function OrganisationSilos() {
       </p>
       <ul>
         <li>
-          <strong>Settings &gt; Backup</strong> holds the main connection,
-          tagged <strong>main</strong> in the list of copies. It
-          is a working copy: the app deletes from it 30 days after a file is deleted for good. Any kind of storage works; a folder on a company share,
+          <strong>Settings &gt; Backup</strong> lists the backup
+          destinations. An ordinary one is a working copy: the app deletes from it 30 days after a file is deleted for good. Any kind of storage works; a folder on a company share,
           like <code>\\server\vaults\popescu</code>, is the simplest.
         </li>
         <li>
-          <strong>Add another copy</strong>, on the same page, is where you
-          add a second place with <strong>Never-delete copy</strong> ticked.
-          The app never deletes from it, but the storage has to refuse deletes
+          <strong>Add a backup destination</strong>, on the same page, is
+          where you add a second place with <strong>Never-delete copy</strong>{" "}
+          ticked. The app never deletes from it, on any device, but the storage has to refuse deletes
           too: a company share where the employee&apos;s account can write
           files but not delete them, or a bucket with object lock as in{" "}
           <Link href="/tutorials/copies-nothing-can-erase/">
@@ -139,9 +138,9 @@ export default function OrganisationSilos() {
         <li>
           In <strong>Settings &gt; Backup</strong>, point the silo at the
           working folder and let the first pass finish. Then, on the same
-          page, press <strong>Add another copy</strong>, point it at the
-          company&apos;s copy, tick <strong>Never-delete copy</strong> and
-          press <strong>Add this copy</strong>.
+          page, press <strong>Add a backup destination</strong>, point it at
+          the company&apos;s copy, tick <strong>Never-delete copy</strong> and
+          press <strong>Add this destination</strong>.
         </li>
         <li>
           In the same session, enrol the employee&apos;s own key from{" "}

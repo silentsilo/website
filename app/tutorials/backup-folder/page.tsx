@@ -53,8 +53,14 @@ export default function BackupFolder() {
         </li>
         <li>
           Unlock the silo and open <strong>Settings &gt; Backup</strong>. If
-          this is a second copy, press <strong>Add another copy</strong> under
-          the list of copies on that page.
+          the silo already backs up somewhere, press{" "}
+          <strong>Add a backup destination</strong> under the list of
+          destinations.
+        </li>
+        <li>
+          Give it a name you will recognise later: &quot;external disk, desk
+          drawer&quot; tells you something six months from now, and a drive
+          letter does not.
         </li>
         <li>
           Choose <strong>Drive or NAS folder</strong>, which the form starts
@@ -63,36 +69,27 @@ export default function BackupFolder() {
           needs a folder of its own.
         </li>
         <li>
-          Press <strong>Test connection</strong>. The app writes a small
-          file, reads it back and deletes it, which catches a share mounted
-          read-only before you rely on it. A second copy has no separate
-          test: <strong>Add this copy</strong> writes to it before saving.
-        </li>
-        <li>
-          Press <strong>Save and connect</strong>, or{" "}
-          <strong>Add this copy</strong> for a second copy. The first pass
-          starts in the background.
+          Press <strong>Add this destination</strong>. The app first writes a
+          small test file, which catches a share mounted read-only before you
+          rely on it. The first pass then starts in the background.
         </li>
       </ol>
-      <p>
-        If this is a second copy, give it a name you will recognise later:
-        &quot;external disk, desk drawer&quot; tells you something six months
-        from now, and a drive letter does not.
-      </p>
 
       <h2 id="filling-a-big-one-over-a-cable">Filling a big one over a cable</h2>
       <p>
         Uploading several hundred gigabytes over a home connection takes
         weeks. Filling an external disk takes an afternoon. If the silo
-        already backs up somewhere, use <strong>Fill from the main copy</strong>{" "}
+        already backs up somewhere, press <strong>Fill</strong>{" "}
         on the disk&apos;s row in Settings &gt; Backup: it copies the encrypted files straight across and decrypts none of your files (the silo has to be unlocked, because the app uses its key to check which records are current), shows how many bytes have moved so a large file does not look
         like a stall, can be stopped at any point, and carries on from where
         it stopped when you run it again.
       </p>
       <p>
-        The source is always the main copy, the row tagged{" "}
-        <strong>main</strong>. To go the other way, fill a bucket from a disk
-        seeded at the office, press Edit on the main connection in Settings &gt; Backup and point it at the disk, then add the bucket with Add another copy and fill it.
+        The source is the most up-to-date of the other destinations, and the
+        row says which one it is copying from. To go the other way, filling a
+        bucket from a disk seeded at the office, add the bucket and press{" "}
+        <strong>Fill</strong> on its row while the disk is plugged in and up
+        to date.
       </p>
 
       <h2 id="the-synced-folder-trap">The synced-folder trap</h2>
@@ -128,7 +125,7 @@ export default function BackupFolder() {
         deleted folder, a dead machine, a botched restore.
       </p>
       <p>
-        When you add another copy in Settings &gt; Backup you can tick{" "}
+        When you add a destination in Settings &gt; Backup you can tick{" "}
         <strong>Never-delete copy</strong>, and the app then never
         sends it a delete. That is a promise the app keeps, not one the disk
         enforces:

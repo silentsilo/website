@@ -3,10 +3,8 @@ import Link from "next/link";
 import {
   APP_STORE,
   LATEST_INSTALLER_NAME,
-  LINUX_PACKAGES,
   MOBILE_REPO,
   PLAY_STORE,
-  RELEASES,
   RELEASES_REPO,
 } from "../links";
 
@@ -14,7 +12,8 @@ import {
 const UPDATE_PUBKEY = "RWS3eVy3IDLlean9BrZWUaxbTyj+oKfoc4g+IJ6xaAhUwbV8v8WnDbZP";
 /** The key that signs SHA256SUMS, as in desktop's release-checksums.pub. */
 const CHECKSUMS_PUBKEY = "RWRAWSxOMH1Dl6fHrVvTKc2NzrYkwMhW5UvPR96mKXLjyHUnTzY0xtvO";
-const LINUX_DEB = LINUX_PACKAGES[0].file;
+/** The last Linux package published with a `.sig`. */
+const LINUX_DEB = "SilentSilo_1.8.0_amd64.deb";
 
 export const metadata: Metadata = {
   title: "Security",
@@ -228,34 +227,21 @@ export default function Security() {
 
       <h2 id="checking-what-you-downloaded">Checking what you downloaded</h2>
       <p>
-        The installer and the extraction tool are published with a signature
-        file beside them. The Windows installer is built on a machine here
-        and carries an Authenticode signature from a certificate on a
-        hardware token that no build server can reach. GitHub Actions builds
-        the Linux packages and the Linux extractor, unsigned, with
-        build provenance anyone can check with{" "}
+        The Windows installer is built on a machine here and carries an
+        Authenticode signature from a certificate on a hardware token that no
+        build server can reach. GitHub Actions builds the Linux packages and
+        the Linux extractor, unsigned, with build provenance anyone can check
+        with{" "}
         <code>gh attestation verify &lt;file&gt; --repo silentsilo/desktop</code>
-        . The release machine checks that provenance, then signs every file
-        with the update key, which is not on GitHub. The macOS app and the
-        macOS extractor are built, signed with the company&apos;s Developer ID
-        and notarised on a Mac.
-        The public half of the update key is published in both
-        repositories, in{" "}
-        <a href="https://github.com/silentsilo/core/blob/main/SIGNING-PUBKEY.txt">
-          SIGNING-PUBKEY.txt
-        </a>
-        {" "}and in{" "}
-        <a href="https://github.com/silentsilo/desktop/blob/main/src-tauri/tauri.conf.json">
-          tauri.conf.json
-        </a>
-        . Versions up to 1.5.2 carry that same key compiled in and refuse an
-        update it did not sign. From 1.6.0 the app installs nothing itself.
+        . The macOS app and the macOS extractor are built, signed with the
+        company&apos;s Developer ID and notarised on a Mac. The release machine
+        checks the provenance, then lists the SHA-256 of every file on the
+        release in <code>SHA256SUMS</code> and signs that list with a key that
+        is not on GitHub and signs nothing else. From 1.6.0 the app installs
+        nothing itself.
       </p>
       <p>
-        From 1.6.0, every release also carries <code>SHA256SUMS</code>, the
-        SHA-256 of each of its files, and <code>SHA256SUMS.minisig</code>,
-        its signature with a separate key that signs only these lists. With
-        the files downloaded into one folder:
+        With the files downloaded into one folder:
       </p>
       <pre>
         <code>
@@ -269,11 +255,16 @@ sha256sum -c --ignore-missing SHA256SUMS`}
         <a href="https://github.com/silentsilo/desktop/blob/main/release-checksums.pub">
           release-checksums.pub
         </a>
-        .
+        . Releases 1.6.0 to 1.8.0 carry these lists too.
       </p>
       <p>
-        To check a file with the update key, download it and its <code>.sig</code> from
-        the <a href={RELEASES}>release page</a>. The <code>.sig</code> is a{" "}
+        Releases up to 1.8.0 also have a <code>.sig</code> beside each file,
+        made with the update key in{" "}
+        <a href="https://github.com/silentsilo/core/blob/main/SIGNING-PUBKEY.txt">
+          SIGNING-PUBKEY.txt
+        </a>
+        . Versions up to 1.5.2 carry that key compiled in and refuse an update
+        it did not sign. The <code>.sig</code> is a{" "}
         <a href="https://jedisct1.github.io/minisign/">minisign</a> signature
         wrapped in base64, so decode it first, then verify. On Linux or macOS:
       </p>
@@ -282,14 +273,6 @@ sha256sum -c --ignore-missing SHA256SUMS`}
           {`base64 -d ${LINUX_DEB}.sig > ${LINUX_DEB}.minisig
 minisign -Vm ${LINUX_DEB} -x ${LINUX_DEB}.minisig \\
   -P ${UPDATE_PUBKEY}`}
-        </code>
-      </pre>
-      <p>On Windows, in PowerShell, from the folder holding both files:</p>
-      <pre>
-        <code>
-          {`[IO.File]::WriteAllBytes("$PWD\\${LATEST_INSTALLER_NAME}.minisig",
-  [Convert]::FromBase64String((Get-Content ${LATEST_INSTALLER_NAME}.sig -Raw)))
-minisign -Vm ${LATEST_INSTALLER_NAME} -x ${LATEST_INSTALLER_NAME}.minisig -P ${UPDATE_PUBKEY}`}
         </code>
       </pre>
       <p>

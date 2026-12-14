@@ -146,8 +146,9 @@ export default function BackupWebDav() {
       <ol>
         <li>
           Unlock the silo and open <strong>Settings &gt; Backup</strong>. If
-          this is a second copy, press <strong>Add another copy</strong> under
-          the list of copies on that page.
+          the silo already backs up somewhere, press{" "}
+          <strong>Add a backup destination</strong> under the list of
+          destinations.
         </li>
         <li>
           Choose <strong>WebDAV server</strong>.
@@ -158,16 +159,10 @@ export default function BackupWebDav() {
           server, which is not always your email address.
         </li>
         <li>
-          Press <strong>Test connection</strong>. The app writes a small
-          file, reads it back and deletes it, so a pass means the credential
-          can really write rather than just log in. A second copy has no
-          separate test: <strong>Add this copy</strong> writes to it before
-          saving.
-        </li>
-        <li>
-          Press <strong>Save and connect</strong>, or{" "}
-          <strong>Add this copy</strong> for a second copy. The first pass
-          runs in the background.
+          Press <strong>Add this destination</strong>. The app first writes a
+          small test file, so it is added only if the credential can really
+          write rather than just log in. The first pass runs in the
+          background.
         </li>
       </ol>
       <p>
@@ -204,8 +199,8 @@ export default function BackupWebDav() {
           separate guide
         </Link>
         , or a copy that is simply offline. Ticking{" "}
-        <strong>Never-delete copy</strong> when you add another copy stops
-        the app ever sending a delete, which is a promise the app
+        <strong>Never-delete copy</strong> when you add the destination stops
+        the app ever sending a delete there, on every device, which is a promise the app
         keeps rather than one the server enforces.
       </p>
 

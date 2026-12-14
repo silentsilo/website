@@ -30,7 +30,7 @@ export default function BackupDropbox() {
         ),
         revoke: (
           <>
-            Removing a Dropbox copy also ends the sign-in at Dropbox. It can
+            Removing a Dropbox destination also ends the sign-in at Dropbox. It can
             be ended by hand too: on dropbox.com, open{" "}
             <strong>Settings &gt; Apps</strong>, then the arrow next to
             SilentSilo and <strong>Disconnect</strong>.

@@ -7,7 +7,7 @@ import { DevicesDiagram, KeysDiagram } from "./Diagrams";
 export const metadata: Metadata = {
   title: "One silo on several devices",
   description:
-    "Use the same silo on a laptop, a desktop and a phone: how they stay in step through your backup storage, adding a device, what happens to a change made in two places, and retiring a device.",
+    "Use the same silo on a laptop, a desktop and a phone: how they stay in step through your backup storage, adding a device, what happens to a change made in two places, earlier versions of a file, and retiring a device.",
 };
 
 export default function SeveralDevices() {
@@ -37,6 +37,9 @@ export default function SeveralDevices() {
           </li>
           <li>
             <a href="#changed-in-two-places">Changed in two places</a>
+          </li>
+          <li>
+            <a href="#earlier-versions">Earlier versions of a file</a>
           </li>
           <li>
             <a href="#keys-on-each-device">Keys on each device</a>
@@ -142,11 +145,13 @@ export default function SeveralDevices() {
         </li>
       </ul>
       <p>
-        If the silo has more than one backup copy, a new device knows only
-        the storage you entered. The other copies still receive its changes
+        If the silo has more than one backup destination, a new device knows
+        only the one you entered. The others still receive its changes
         through the devices that use them. Add them on the new device too
         under <strong>Settings &gt; Backup</strong> if it should keep working
-        when the first storage is down.
+        when the first one is down. Every device needs at least one
+        destination in common with the others, and the Backup page warns
+        when one does not.
       </p>
 
       <h2 id="changed-in-two-places">Changed in two places</h2>
@@ -173,6 +178,32 @@ export default function SeveralDevices() {
         </li>
       </ul>
       <p>Every device makes the same choice, so they all end up alike.</p>
+
+      <h2 id="earlier-versions">Earlier versions of a file</h2>
+      <p>
+        When a file&apos;s content is replaced, on any device, the silo keeps
+        the version it had. On a computer, open the file&apos;s details; on a
+        phone, open the file. Under <strong>Earlier versions</strong> each
+        one shows its date and the device that wrote it.
+      </p>
+      <ul>
+        <li>
+          <strong>Save a copy</strong> writes that version to a file you
+          choose and leaves the silo as it is. A phone can also share it.
+        </li>
+        <li>
+          <strong>Restore</strong> gives the file that content back. What it
+          held is kept among its earlier versions, so a restore can be undone.
+        </li>
+      </ul>
+      <p>
+        The versions are kept in your backup storage, so every device sees
+        the same list; a silo without backup storage keeps them on the
+        device. Ten per file are kept by default. On a computer,{" "}
+        <strong>Settings &gt; Backup</strong> sets 3 to 50 and can delete
+        versions older than an age you choose. Devices on an older release
+        leave the versions alone.
+      </p>
 
       <h2 id="keys-on-each-device">Keys on each device</h2>
       <KeysDiagram />

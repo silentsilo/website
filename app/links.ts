@@ -23,7 +23,7 @@ export const RELEASED = true;
  * the file names carry the version: one string per release, every name
  * built from it.
  */
-export const LATEST_VERSION = "1.8.0";
+export const LATEST_VERSION = "1.9.0";
 export const LATEST_TAG = `v${LATEST_VERSION}`;
 
 const LATEST_DOWNLOAD = `${REPO}/releases/latest/download`;
@@ -35,12 +35,11 @@ export const LATEST_INSTALLER = `${LATEST_DOWNLOAD}/${LATEST_INSTALLER_NAME}`;
 export const DAPPCDN = "https://dappcdn.com/download/password-managers/silentsilo";
 
 /** The Mac app: one disk image for Apple silicon and Intel, signed and
- *  notarised, with its minisign signature beside it. */
+ *  notarised. */
 export const MAC_DMG_NAME = `SilentSilo_${LATEST_VERSION}_universal.dmg`;
 export const MAC_DMG = `${LATEST_DOWNLOAD}/${MAC_DMG_NAME}`;
-export const MAC_DMG_SIG = `${MAC_DMG}.sig`;
 
-/** The two Linux packages, each with its minisign signature beside it. */
+/** The two Linux packages. */
 export const LINUX_PACKAGES = [
   { kind: ".deb", file: `SilentSilo_${LATEST_VERSION}_amd64.deb`, fits: "Debian, Ubuntu, Mint" },
   { kind: "AppImage", file: `SilentSilo_${LATEST_VERSION}_amd64.AppImage`, fits: "Fedora, Arch and the rest" },
@@ -54,10 +53,10 @@ export const EXTRACTORS = [
   { os: "macOS", arch: "Apple silicon and Intel", file: "silentsilo-extract-macos-universal" },
 ].map((e) => ({ ...e, url: `${LATEST_DOWNLOAD}/${e.file}` }));
 
-/** The minisign signature published beside the installer, over the bytes as
- *  they ship. The same key the app checks an update against, so a download can
- *  be verified without trusting GitHub. */
-export const LATEST_INSTALLER_SIG = `${LATEST_INSTALLER}.sig`;
+/** The SHA-256 of every file on the release, and its minisign signature with
+ *  the checksums key, so a download can be checked without trusting GitHub. */
+export const LATEST_SUMS = `${LATEST_DOWNLOAD}/SHA256SUMS`;
+export const LATEST_SUMS_SIG = `${LATEST_SUMS}.minisig`;
 
 /**
  * The installer's SHA-256, and what VirusTotal said about it when it was read.
@@ -73,11 +72,11 @@ export const LATEST_INSTALLER_SIG = `${LATEST_INSTALLER}.sig`;
  * each release; the report URL is built from the hash.
  */
 export const INSTALLER_SHA256 =
-  "4cc7b2f52f924da7bc2bda14fd27af9d705bbeacbc49b0143065d25fa0b0852e";
+  "4c07d714c10dbd66b3e777ef765290727d88e96b95c380e7cbac11526e37440f";
 export const VIRUSTOTAL_REPORT = `https://www.virustotal.com/gui/file/${INSTALLER_SHA256}`;
 export const VIRUSTOTAL_DETECTIONS: number = 0;
-export const VIRUSTOTAL_ENGINES = 68;
-export const VIRUSTOTAL_SCANNED = "6 December 2026";
+export const VIRUSTOTAL_ENGINES = 69;
+export const VIRUSTOTAL_SCANNED = "14 December 2026";
 
 /**
  * The Android app, on Google Play. The store delivers its updates, so there

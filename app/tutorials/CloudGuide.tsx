@@ -70,8 +70,9 @@ export function CloudGuide({ c }: { c: Cloud }) {
         <li>
           Unlock the silo and open <strong>Settings &gt; Backup</strong>. On
           a new silo, the same screen appears as the second step:{" "}
-          <strong>Set up backup storage</strong>. For a second copy, press{" "}
-          <strong>Add another copy</strong> under the list of copies instead.
+          <strong>Set up backup storage</strong>. If the silo already backs
+          up somewhere, press <strong>Add a backup destination</strong> under
+          the list of destinations instead.
         </li>
         <li>
           Under <strong>An account you already have</strong>, choose{" "}
@@ -90,8 +91,7 @@ export function CloudGuide({ c }: { c: Cloud }) {
           two silos need two names.
         </li>
         <li>
-          Press <strong>Save and connect</strong>, or{" "}
-          <strong>Add this copy</strong> for a second copy. The app writes a
+          Press <strong>Add this destination</strong>. The app writes a
           small test file first, so an account it cannot write to is caught
           before anything is saved. The first sync starts in the background.
         </li>
@@ -149,8 +149,8 @@ export function CloudGuide({ c }: { c: Cloud }) {
         the silo folder and press <strong>Continue</strong>. The phone then
         asks for your recovery code, or one of the silo&apos;s security keys,
         and sets up its fingerprint or face as a key. A
-        silo already open on the phone gets this copy under{" "}
-        <strong>Silo &gt; Backup storage</strong>. The{" "}
+        silo already open on the phone gets this destination under{" "}
+        <strong>Silo &gt; Backup destinations</strong>. The{" "}
         <Link href="/tutorials/phone/">phone guide</Link> has the rest.
       </p>
       <p>
@@ -162,19 +162,19 @@ export function CloudGuide({ c }: { c: Cloud }) {
       <h2 id="when-the-sign-in-stops-working">When the sign-in stops working</h2>
       <p>
         A sign-in can end on {c.company}&apos;s side: a password change, a
-        security review, access taken back. The copy then says{" "}
+        security review, access taken back. The destination then says{" "}
         <strong>{c.name} no longer accepts this computer&apos;s sign-in</strong>
-        . On the computer, press <strong>Sign in again</strong> on that copy
+        . On the computer, press <strong>Sign in again</strong> on that destination
         under <strong>Settings &gt; Backup</strong>, with the same account:
         another account is refused, since it would hold a different copy. On
-        the phone, open <strong>Silo &gt; Backup storage</strong>, press{" "}
+        the phone, open <strong>Silo &gt; Backup destinations</strong>, press{" "}
         <strong>Change</strong> and connect again.
       </p>
       {c.extra}
 
       <h2 id="taking-the-access-back">Taking the access back</h2>
       <p>
-        Removing the copy in SilentSilo ends its sign-in on that computer.
+        Removing the destination in SilentSilo ends its sign-in on that computer.
         Nothing in {c.name} is deleted: the encrypted folder stays until you
         delete it there. {c.revoke}
       </p>

@@ -63,8 +63,8 @@ export default function Phone() {
           Backup storage the phone can reach: OneDrive, Dropbox, Google
           Drive, an S3 bucket, WebDAV or SFTP, and on the iPhone also iCloud
           Drive. A folder on your computer or a drive plugged into it is out
-          of the phone&apos;s reach; add one of the others as a second copy
-          on the computer first.
+          of the phone&apos;s reach; add one of the others as another
+          destination on the computer first.
         </li>
       </ul>
 
@@ -100,8 +100,10 @@ export default function Phone() {
       <p>
         Starting from the phone works too: <strong>Make a new silo</strong>,
         then choose its backup storage. A silo already open on the phone
-        changes or adds storage under <strong>Silo &gt; Backup storage</strong>
-        , with <strong>Change</strong> and <strong>Add another copy</strong>.
+        changes or adds storage under{" "}
+        <strong>Silo &gt; Backup destinations</strong>, with{" "}
+        <strong>Change</strong>, <strong>Remove</strong> and{" "}
+        <strong>Add a backup destination</strong>.
         The storage guides cover each kind:{" "}
         <Link href="/tutorials/backup-onedrive/">OneDrive</Link>,{" "}
         <Link href="/tutorials/backup-dropbox/">Dropbox</Link>,{" "}

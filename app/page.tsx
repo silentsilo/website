@@ -346,8 +346,9 @@ export default function Home() {
                 </span>
                 <h3>Back up to what you have</h3>
                 <p>
-                  As many copies as you like, each with its own queue, one of
-                  them a copy the app never deletes from.
+                  As many destinations as you like, any of them one the app
+                  never deletes from. A replaced file keeps its earlier
+                  versions.
                 </p>
               </div>
               <ul className="mini mini-stores" aria-hidden>

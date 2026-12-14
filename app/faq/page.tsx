@@ -124,16 +124,28 @@ export default function Faq() {
 
       <h2>Can I use it as a real backup?</h2>
       <p>
-        Yes. Add several copies, one of them a drive you keep unplugged, mark
-        one as a never-delete copy, and keep a full copy on the computer.
-        Settings &gt; Backup shows how many complete copies exist.
+        Yes. Add several backup destinations, one of them a drive you keep
+        unplugged, mark one as a never-delete copy, and keep a full copy on
+        the computer. Settings &gt; Backup shows how many copies are up to
+        date.
+      </p>
+
+      <h2>Can I get back an earlier version of a file?</h2>
+      <p>
+        Yes. When a file&apos;s content is replaced, the silo keeps the
+        version it had, in backup storage, or on the device for a silo
+        without it. The file&apos;s details list them with the date and the
+        device that wrote each one, to save as a copy or restore. Ten per
+        file are kept by default; Settings &gt; Backup sets 3 to 50 and an
+        optional age limit.
       </p>
 
       <h2>What if I lose the storage I back up to?</h2>
       <p>
         The silo on your disk keeps working. You lose that copy, which is why a
-        second one is worth having. Moving to another provider is a copy of
-        encrypted files and needs no key.
+        second one is worth having. To move to another provider, add it as a
+        destination, fill it from the old one, then remove the old one. The
+        files travel encrypted.
       </p>
 
       <h2>Can several people share a silo?</h2>

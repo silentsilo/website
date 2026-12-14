@@ -65,15 +65,16 @@ export default function BackupIcloud() {
       <ol>
         <li>
           For a silo already open on the iPhone, open{" "}
-          <strong>Silo &gt; Backup storage</strong>. For a new silo, the step
+          <strong>Silo &gt; Backup destinations</strong>. For a new silo, the step
           comes after you create it.
         </li>
         <li>
-          Choose <strong>iCloud Drive</strong> and give the copy a name. That
-          name is the folder Apple sees.
+          Choose <strong>iCloud Drive</strong> and give the folder a name.
+          That name is the folder Apple sees.
         </li>
         <li>
-          Save. The app writes the encrypted copy, and iCloud uploads it
+          Press <strong>Add this destination</strong>. The app writes the
+          encrypted copy, and iCloud uploads it
           when the iPhone has a connection.
         </li>
       </ol>
@@ -87,7 +88,7 @@ export default function BackupIcloud() {
         <li>
           To add iCloud Drive to a silo you already have on the computer,
           open <strong>Settings &gt; Backup</strong> and press{" "}
-          <strong>Add another copy</strong>. To set the silo up on a new
+          <strong>Add a backup destination</strong>. To set the silo up on a new
           computer, choose <strong>Set up from backup storage</strong> on the
           first screen.
         </li>
@@ -98,8 +99,8 @@ export default function BackupIcloud() {
           <strong>Check again</strong> once iCloud has caught up.
         </li>
         <li>
-          Adding a copy, type the same name as on the iPhone, so both write
-          to one folder, and save. Setting up, pick the silo from the ones
+          Adding a destination, type the same name as on the iPhone, so both
+          write to one folder, and press <strong>Add this destination</strong>. Setting up, pick the silo from the ones
           the folder holds and continue with your key or recovery code, as in
           the <Link href="/tutorials/several-devices/">several devices</Link>{" "}
           guide.
@@ -123,10 +124,10 @@ export default function BackupIcloud() {
       <h2 id="devices-without-icloud">Devices without iCloud</h2>
       <p>
         Android and Linux cannot reach iCloud Drive. If you use one of them
-        too, add a second copy that every device can reach, such as{" "}
+        too, add a second destination that every device can reach, such as{" "}
         <Link href="/tutorials/backup-onedrive/">OneDrive</Link>,{" "}
         <Link href="/tutorials/backup-google-drive/">Google Drive</Link> or
-        an <Link href="/tutorials/backup-s3/">S3 bucket</Link>. A second copy
+        an <Link href="/tutorials/backup-s3/">S3 bucket</Link>. A copy
         somewhere other than Apple is worth having anyway.
       </p>
       <MoreGuides />

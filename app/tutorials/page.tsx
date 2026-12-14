@@ -51,17 +51,18 @@ export default function Tutorials() {
 
       <div className="notice">
         <strong>The part that is the same everywhere:</strong> unlock the silo,
-        then open <strong>Settings &gt; Backup</strong>. A second place is
-        added on the same page, with <strong>Add another copy</strong>. The
-        app writes to the storage before anything is saved. On
-        a phone it is <strong>Silo &gt; Backup storage</strong>, and the phone takes
+        then open <strong>Settings &gt; Backup</strong>. Each place is a
+        backup destination, and another one is added on the same page with{" "}
+        <strong>Add a backup destination</strong>. The app writes to the
+        storage before anything is saved. On a phone it is{" "}
+        <strong>Silo &gt; Backup destinations</strong>, and the phone takes
         every kind here except a folder, with iCloud Drive on the iPhone only.
       </div>
 
       <h2 id="set-up-a-backup">Set up a backup</h2>
       <p>
-        Pick one. You can add more places later, and a second place is what
-        the list of copies on the Backup page is for.
+        Pick one. You can add more later: the Backup page lists every
+        destination and how current each one is.
       </p>
       <h3 id="an-account-you-already-have">An account you already have</h3>
       <div className="tut-grid">

@@ -109,9 +109,10 @@ export default function BackupSftp() {
       <h2 id="setting-it-up-in-the-app">Setting it up in the app</h2>
       <ol>
         <li>
-          Unlock the silo, open <strong>Settings &gt; Backup</strong> (or,
-          for a second copy, <strong>Add another copy</strong> on that page),
-          and choose <strong>SFTP server</strong>.
+          Unlock the silo, open <strong>Settings &gt; Backup</strong> (if
+          the silo already backs up somewhere, press{" "}
+          <strong>Add a backup destination</strong> on that page), and choose{" "}
+          <strong>SFTP server</strong>.
         </li>
         <li>
           Fill in <strong>Server</strong> and <strong>Port</strong>. The port
@@ -138,11 +139,9 @@ export default function BackupSftp() {
           Fill in <strong>Folder on the server</strong>.
         </li>
         <li>
-          Press <strong>Test connection</strong>. The app writes a small
-          file, reads it back and deletes it. Then press{" "}
-          <strong>Save and connect</strong>. For a second copy there is no
-          separate test: press <strong>Add this copy</strong>, which writes
-          to the server before saving.
+          Press <strong>Add this destination</strong>. The app first writes a
+          small test file, so a server it cannot write to is caught before it
+          is added. The first pass runs in the background.
         </li>
       </ol>
 
@@ -219,7 +218,8 @@ export default function BackupSftp() {
         It does not, by itself, survive ransomware: the key sits on the
         machine being attacked, and an attacker who has it can delete what is
         on the far end. Ticking <strong>Never-delete copy</strong> when you
-        add another copy stops the app ever issuing a delete,
+        add the destination stops the app ever issuing a delete there, on
+        every device,
         which is a promise the app keeps rather than one the server enforces.
         For a copy that refuses deletion at its own level, see{" "}
         <Link href="/tutorials/copies-nothing-can-erase/">

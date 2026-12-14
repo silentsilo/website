@@ -144,7 +144,7 @@ export default function BackupS3() {
       </p>
       <p>
         Use a normal storage class. Archive classes such as Glacier Flexible
-        Retrieval or Deep Archive take hours to hand a file back, and the app refuses them at the connection test
+        Retrieval or Deep Archive take hours to hand a file back, and the app refuses them when you add the bucket
         because every read it makes expects an answer now.
       </p>
       <p>
@@ -338,24 +338,21 @@ export default function BackupS3() {
       <h2 id="fill-it-in-and-save">Fill it in and save</h2>
       <ol>
         <li>
-          Unlock the silo and open <strong>Settings &gt; Backup</strong>. To
-          add a second copy instead, press <strong>Add another copy</strong>{" "}
-          under the list of copies on that page and give it a name you will
-          recognise, like &quot;Backblaze&quot; or &quot;the office NAS&quot;.
+          Unlock the silo and open <strong>Settings &gt; Backup</strong>. If
+          the silo already backs up somewhere, press{" "}
+          <strong>Add a backup destination</strong> under the list of
+          destinations. Give it a name you will recognise, like
+          &quot;Backblaze&quot; or &quot;the office NAS&quot;.
         </li>
         <li>
-          Choose <strong>S3 bucket</strong>, pick your provider,
-          paste the six values, and press <strong>Test connection</strong>.
-          The app writes a small object, reads it back and deletes it, so a
-          success means the credential really can write rather than merely
-          authenticate. A second copy has no separate test:{" "}
-          <strong>Add this copy</strong> writes to it before saving.
+          Choose <strong>S3 bucket</strong>, pick your provider and paste
+          the six values.
         </li>
         <li>
-          Press <strong>Save and connect</strong>, or{" "}
-          <strong>Add this copy</strong> for a second copy. The first pass
-          runs in the background, and the Backup page says when everything
-          has arrived.
+          Press <strong>Add this destination</strong>. The app first writes a
+          small test object, so it is added only if the credential really can
+          write rather than merely authenticate. The first pass runs in the
+          background, and the Backup page says when everything has arrived.
         </li>
       </ol>
       <p>

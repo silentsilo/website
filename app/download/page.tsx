@@ -19,12 +19,12 @@ import {
   INSTALLER_SHA256,
   LATEST_INSTALLER,
   LATEST_INSTALLER_NAME,
-  LATEST_INSTALLER_SIG,
   LATEST_RELEASE,
+  LATEST_SUMS,
+  LATEST_SUMS_SIG,
   LATEST_TAG,
   LINUX_PACKAGES,
   MAC_DMG,
-  MAC_DMG_SIG,
   MOBILE_REPO,
   PLAY_STORE,
   APP_STORE,
@@ -137,13 +137,8 @@ export default function Download() {
                   ))}
                 </div>
                 <p className="dl-small">
-                  Signatures:{" "}
-                  {LINUX_PACKAGES.map((p, i) => (
-                    <span key={p.kind}>
-                      {i > 0 && " · "}
-                      <a href={`${p.url}.sig`}>{p.kind}</a>
-                    </span>
-                  ))}
+                  <a href={LATEST_SUMS}>Checksums</a>, signed:{" "}
+                  <Link href="/security/#checking-what-you-downloaded">how to check them</Link>
                 </p>
               </article>
 
@@ -157,7 +152,7 @@ export default function Download() {
                   </a>
                 </div>
                 <p className="dl-small">
-                  Signed and notarised disk image. <a href={MAC_DMG_SIG}>Signature</a>
+                  Signed and notarised disk image. <a href={LATEST_SUMS}>Checksums</a>
                 </p>
               </article>
             </div>
@@ -262,10 +257,11 @@ export default function Download() {
                 <dd>
                   <code>{INSTALLER_SHA256}</code>
                 </dd>
-                <dt>Signature</dt>
+                <dt>Checksums</dt>
                 <dd>
-                  <a href={LATEST_INSTALLER_SIG}>{LATEST_INSTALLER_NAME}.sig</a> (minisign, the key the updater of releases up to 1.5.2 checked against).{" "}
-                  <Link href="/security/#checking-what-you-downloaded">How to check it</Link>
+                  <a href={LATEST_SUMS}>SHA256SUMS</a> and its minisign signature,{" "}
+                  <a href={LATEST_SUMS_SIG}>SHA256SUMS.minisig</a>.{" "}
+                  <Link href="/security/#checking-what-you-downloaded">How to check them</Link>
                 </dd>
               </dl>
             </div>
