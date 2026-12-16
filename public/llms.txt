@@ -1,0 +1,28 @@
+# SilentSilo
+
+> A local-first, end-to-end encrypted vault for files and passwords. It runs on your own computer and phone, with no account and no server of ours. Unlocked with Windows Hello, Touch ID, your phone or a hardware security key. Optional sync and backup to storage you already control. Free software under the GNU AGPL v3, published by Software Hive S.R.L. (Romania).
+
+Platforms: Windows 10 and 11, macOS 13 or later, Linux (deb, AppImage), Android 12 or later, iOS 17 or later, and a browser extension for Chrome, Firefox and Edge. Nothing is sold and there is no paid tier.
+
+## Main pages
+
+- [Download](https://silentsilo.com/download/): every platform, the browser extension, the extraction tool and the checksums
+- [Security](https://silentsilo.com/security/): what is encrypted, with what, and the threat model
+- [Questions](https://silentsilo.com/faq/): lost keys, cost, getting files out without the app, phones, Linux and macOS
+- [Tutorials](https://silentsilo.com/tutorials/): first silo, passwords, backups to every supported storage, moving in from another password manager, phones, the browser extension
+- [Principles](https://silentsilo.com/principles/): local first, no account, no tracking, and what is free
+- [Privacy](https://silentsilo.com/privacy/): what the site and the app collect
+- [SilentSilo in the European Union](https://silentsilo.com/europe/)
+- [Who makes this](https://silentsilo.com/who/)
+- [Legal notice](https://silentsilo.com/legal/): the publisher and how to reach it
+
+## Source code
+
+- [Desktop app](https://github.com/silentsilo/desktop)
+- [Mobile apps](https://github.com/silentsilo/mobile)
+- [Core: formats, cryptography, sync](https://github.com/silentsilo/core)
+
+## Contact
+
+- General: contact@silentsilo.com
+- Security reports: security@silentsilo.com

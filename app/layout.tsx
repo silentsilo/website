@@ -30,27 +30,65 @@ export const metadata: Metadata = {
   /* The card itself is drawn by scripts/og-image.mjs into public/og.png, so
      a static host serves it with an image content type. Named explicitly
      rather than left to Next's file convention. */
+  /* "./" resolves against each page's own path, so every page names itself. */
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     siteName: "SilentSilo",
     locale: "en",
-    url: "/",
+    url: "./",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
-/* Marked up so a search result can say what this is and what it costs. */
+/* Marked up so a search result can say what this is, what it costs and who
+   publishes it. The company details are the ones on /legal/. */
+const ORG_ID = "https://silentsilo.com/#publisher";
 const APP_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "SilentSilo",
-  applicationCategory: "SecurityApplication",
-  operatingSystem: "Windows 10, Windows 11, macOS 13+, Linux, Android 12+, iOS 17+",
-  license: "https://www.gnu.org/licenses/agpl-3.0.html",
-  url: "https://silentsilo.com",
-  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
-  publisher: { "@type": "Organization", name: "Software Hive S.R.L." },
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "SilentSilo",
+      applicationCategory: "SecurityApplication",
+      operatingSystem: "Windows 10, Windows 11, macOS 13+, Linux, Android 12+, iOS 17+",
+      license: "https://www.gnu.org/licenses/agpl-3.0.html",
+      url: "https://silentsilo.com",
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      publisher: { "@id": ORG_ID },
+      sameAs: [PLAY_STORE, APP_STORE, REPO, MOBILE_REPO, CORE_REPO],
+    },
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: "SOFTWARE HIVE S.R.L.",
+      legalName: "SOFTWARE HIVE S.R.L.",
+      url: "https://silentsilo.com/legal/",
+      logo: "https://silentsilo.com/icon.svg",
+      email: "contact@silentsilo.com",
+      vatID: "RO54366095",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Str. Zorilor 23, Sat Voicești",
+        postalCode: "247745",
+        addressRegion: "Vâlcea",
+        addressCountry: "RO",
+      },
+      contactPoint: [
+        { "@type": "ContactPoint", contactType: "customer support", email: "contact@silentsilo.com" },
+        { "@type": "ContactPoint", contactType: "security", email: "security@silentsilo.com" },
+      ],
+      sameAs: ["https://github.com/silentsilo"],
+    },
+    {
+      "@type": "WebSite",
+      name: "SilentSilo",
+      url: "https://silentsilo.com",
+      inLanguage: "en",
+      publisher: { "@id": ORG_ID },
+    },
+  ],
 };
 
 export const viewport: Viewport = {

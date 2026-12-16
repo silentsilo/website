@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
@@ -47,9 +48,16 @@ const PAGES = [
   "legal",
 ];
 
+/* Last commit per page, from scripts/lastmod.mjs. Missing in a build
+   without git history, and then the sitemap goes out without dates. */
+const LASTMOD: Record<string, string> = existsSync("app/lastmod.json")
+  ? JSON.parse(readFileSync("app/lastmod.json", "utf8"))
+  : {};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((path) => ({
     url: `https://silentsilo.com/${path && `${path}/`}`,
+    lastModified: LASTMOD[path],
     changeFrequency: "monthly",
     priority: path === "" ? 1 : 0.7,
   }));

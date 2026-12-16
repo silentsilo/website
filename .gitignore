@@ -5,3 +5,4 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 .claude/
 .env*
+app/lastmod.json
